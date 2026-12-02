@@ -201,3 +201,6 @@
   width: 90px;
   cursor: pointer;
 }
+/* La previsualización captura el puntero durante el arrastre. */
+.url-picker-preview { touch-action: none; -webkit-user-drag: none; }
+.eup-storage-note { font-size: 10px; opacity: 0.75; margin-top: 8px; text-align: center; }
