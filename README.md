@@ -1,7 +1,3 @@
-EASY URL IMAGE PICKER
-Version 1.2.0 | Author: Tostada-Chan
-https://github.com/malensaurio123/Easy-Url-Picker
-
 ENGLISH
 =======
 Create and manage character portraits and tokens directly in Foundry VTT using direct image URLs, copied images or local files.
