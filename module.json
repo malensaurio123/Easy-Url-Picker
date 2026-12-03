@@ -1,6 +1,6 @@
 {
   "id": "easy-url-picker",
-  "title": "Easy URL Image Picker",
+  "title": "Toast's Easy URL Image Picker",
   "description": "Create and customize portraits and circular tokens from direct image URLs, copied images or local files. Choose from 13 border options and manage Multi-Side skins with smooth transitions, proportional sizing and individual auras. Copied and local images are stored in document flags without creating additional image files. English and Spanish localization included.",
   "version": "1.2.0",
   "compatibility": {
