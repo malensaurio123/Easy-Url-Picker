@@ -204,3 +204,300 @@
 /* La previsualización captura el puntero durante el arrastre. */
 .url-picker-preview { touch-action: none; -webkit-user-drag: none; }
 .eup-storage-note { font-size: 10px; opacity: 0.75; margin-top: 8px; text-align: center; }
+
+
+/* V12: aislar el selector de los estilos del formulario clásico de Foundry.
+   Las reglas modernas de V13/V14 siguen intactas. */
+.url-picker-container.eup-v12 {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: #e2e8f0;
+  color-scheme: dark;
+  background: #20232b;
+  text-align: left;
+  line-height: 1.4;
+}
+.url-picker-container.eup-v12 *,
+.url-picker-container.eup-v12 *::before,
+.url-picker-container.eup-v12 *::after { box-sizing: border-box; }
+.url-picker-container.eup-v12 .url-picker-label {
+  color: #38bdf8;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.url-picker-container.eup-v12 .url-picker-target-badge { flex: 0 0 auto; }
+/* Grid en vez de flex: Foundry V12 asigna ancho y flex propios a los botones. */
+.url-picker-container.eup-v12 .url-picker-input-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px auto;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+.url-picker-container.eup-v12 .url-picker-input-group > input.url-picker-input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 30px;
+  margin: 0;
+  padding: 4px 8px;
+  color: #f8fafc;
+  background: #151821;
+  border: 1px solid #657083;
+  font-size: 12px;
+  box-shadow: none;
+}
+.url-picker-container.eup-v12 .url-picker-input::placeholder { color: #94a3b8; opacity: 1; }
+.url-picker-container.eup-v12 .url-picker-input-group > button {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: 30px;
+  line-height: 1.2;
+  margin: 0 !important;
+  padding: 0 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.url-picker-container.eup-v12 .url-picker-input-group > .url-picker-clear-btn {
+  width: 30px;
+  color: #e2e8f0;
+  background: #374151;
+  border: 1px solid #657083;
+}
+.url-picker-container.eup-v12 .url-picker-input-group > .url-picker-btn {
+  background: #168447;
+  color: #fff;
+  border: 1px solid #22c55e;
+}
+.url-picker-container.eup-v12 .url-picker-input-group > .url-picker-btn:hover { background: #16a34a; }
+.url-picker-container.eup-v12 .url-picker-checkbox-label { color: #e2e8f0; }
+.url-picker-container.eup-v12 .url-picker-as-token {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #eab308;
+}
+.url-picker-container.eup-v12 .url-picker-control-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.url-picker-container.eup-v12 .url-picker-control-row > label { color: #cbd5e1; min-width: 0; }
+.url-picker-container.eup-v12 .url-picker-border-style {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 28px;
+  color: #f8fafc;
+  background: #151821;
+  border-color: #657083;
+  margin: 0;
+}
+.url-picker-container.eup-v12 .url-picker-border-style option { background: #151821; color: #f8fafc; }
+.url-picker-container.eup-v12 .url-picker-color-group,
+.url-picker-container.eup-v12 .url-picker-scale-group { min-width: 0; justify-content: flex-end; }
+.url-picker-container.eup-v12 .url-picker-border-color { flex: 0 0 28px; width: 28px; height: 24px; margin: 0; }
+.url-picker-container.eup-v12 .url-picker-zoom,
+.url-picker-container.eup-v12 .url-picker-border-width { width: 100%; min-width: 0; flex: 1 1 90px; margin: 0; accent-color: #eab308; }
+.url-picker-container.eup-v12 .url-picker-reset-pos { flex: 0 0 28px; width: 28px; min-width: 0; margin: 0; line-height: 1.2; }
+.url-picker-container.eup-v12 .url-picker-color-val,
+.url-picker-container.eup-v12 .url-picker-width-val { color: #cbd5e1; flex: 0 0 auto; }
+.url-picker-container.eup-v12 .url-picker-preview { border: none; box-shadow: none; }
+.url-picker-container.eup-v12 .eup-storage-note { color: #cbd5e1; opacity: 1; }
+.url-picker-container.eup-v12 button:disabled { opacity: 0.6; cursor: wait; }
+
+.eup-cors-note {
+  display: block;
+  max-width: 220px;
+  margin-top: 8px;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+  color: #fbbf24;
+}
+.url-picker-container.eup-v12 .eup-cors-note {
+  color: #f59e0b;
+  opacity: 1;
+}
+
+/* Aviso visible solo cuando la edición no está disponible. */
+.url-picker-container .eup-cors-note[hidden] { display: none !important; }
+.url-picker-container .eup-cors-note { max-width: 100%; color: #fbbf24; }
+.url-picker-container .url-picker-as-token:disabled { cursor: not-allowed; opacity: .65; }
+
+/* Optional local import: visible only when an external image fails. */
+.url-picker-container .eup-storage-option[hidden],
+.url-picker-container .eup-storage-fields[hidden] { display: none !important; }
+.url-picker-container .eup-storage-option { width: 100%; box-sizing: border-box; padding: 9px; margin-top: 7px; background: #222b38; border: 1px solid #64748b; border-radius: 6px; color: #e2e8f0; }
+.url-picker-container .eup-storage-toggle { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; color: #f1f5f9; }
+.url-picker-container .eup-storage-toggle input { flex: 0 0 16px; width: 16px; height: 16px; margin: 0; }
+.url-picker-container .eup-storage-fields { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.url-picker-container .eup-storage-fields small { color: #cbd5e1; line-height: 1.4; font-size: 11px; }
+.url-picker-container .eup-storage-file { width: 100%; min-width: 0; color: #e2e8f0; font-size: 11px; }
+.url-picker-container .eup-storage-upload { width: 100%; min-height: 28px; margin: 0; background: #245e85; color: #fff; border: 1px solid #60a5fa; border-radius: 4px; }
+.url-picker-container .eup-cors-note { color: #fbbf24; line-height: 1.45; }
+.url-picker-container.eup-v12 .eup-cors-note { color: #fbbf24; }
+.url-picker-container .url-picker-btn:disabled { opacity: .55; cursor: not-allowed; }
+/* Welcome: styles scoped to the module's dialog only. */
+.eup-welcome { background: #161d29; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 16px; font-size: 13px; line-height: 1.45; }
+.eup-welcome .eup-welcome-hero { text-align: center; padding: 15px 8px; background: linear-gradient(145deg,#21334c,#172130); border: 1px solid #426386; border-radius: 8px; }
+.eup-welcome .eup-welcome-hero > i { color: #7dd3fc; font-size: 32px; }
+.eup-welcome .eup-welcome-hero h2 { color: #f8fafc; border: none; margin: 8px 0 4px; font-size: 22px; }
+.eup-welcome .eup-welcome-hero p { color: #94a3b8; margin: 0; font-size: 12px; }
+.eup-welcome .eup-welcome-feature { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #334155; }
+.eup-welcome .eup-welcome-feature > i { flex: 0 0 24px; text-align: center; color: #7dd3fc; font-size: 19px; padding-top: 4px; }
+.eup-welcome .eup-welcome-feature strong { color: #f1f5f9; }
+.eup-welcome .eup-welcome-feature p { margin: 3px 0 0; color: #cbd5e1; }
+.eup-welcome .eup-welcome-footer { text-align: center; font-size: 12px; margin-bottom: 0; }
+.eup-welcome .eup-welcome-footer a { color: #7dd3fc; text-decoration: underline; }
+
+.url-picker-container .eup-storage-open,
+.url-picker-container .eup-storage-paste { width: 100%; min-height: 30px; margin: 0; color: #fff; background: #245e85; border: 1px solid #60a5fa; border-radius: 4px; }
+.url-picker-container .eup-storage-paste:focus { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.url-picker-container .eup-storage-status:empty { display: none; }
+
+.url-picker-container textarea.eup-storage-paste { box-sizing: border-box; padding: 6px; resize: none; background: #151821; color: #f8fafc; font-size: 12px; }
+.url-picker-container textarea.eup-storage-paste::placeholder { color: #cbd5e1; opacity: 1; }
+
+
+/* Clipboard editor: applies to the classic and modern FilePicker. */
+.url-picker-container .eup-storage-option { margin-top: 0; }
+.url-picker-container .eup-storage-fields { margin-top: 0; }
+.url-picker-container .eup-storage-paste { min-height: 48px; width: 100%; }
+.url-picker-container .eup-paste-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.url-picker-container .eup-paste-actions > button { flex: 0 0 auto; width: auto; min-width: 84px; min-height: 32px; margin: 0; padding: 4px 12px; border-radius: 5px; line-height: 1.25; }
+.url-picker-container .eup-paste-actions > .url-picker-clear-btn { background: #374151; color: #e2e8f0; border: 1px solid #64748b; }
+.url-picker-container .eup-paste-actions > .url-picker-btn { background: #168447; color: #fff; border: 1px solid #22c55e; }
+.url-picker-container .eup-paste-actions > button:disabled { opacity: .55; cursor: not-allowed; }
+.url-picker-container.eup-v12 .eup-paste-actions { display: flex; justify-content: flex-end; }
+.url-picker-container.eup-v12 .eup-paste-actions > button { width: auto; min-width: 84px; max-width: none; padding: 4px 12px; }
+.url-picker-container.eup-v12 .eup-paste-actions > .url-picker-clear-btn { width: auto; }
+
+
+/* Local file import */
+.url-picker-container .eup-storage-file-row { display:flex; align-items:center; gap:8px; width:100%; }
+.url-picker-container .eup-storage-file { flex:1 1 auto; min-width:0; color:#e2e8f0; font-size:11px; }
+.url-picker-container .eup-storage-file-btn { flex:0 0 auto; min-height:30px; margin:0; padding:4px 10px; background:#245e85; color:#fff; border:1px solid #60a5fa; border-radius:4px; }
+.url-picker-container .eup-storage-divider { position:relative; text-align:center; margin:2px 0; }
+.url-picker-container .eup-storage-divider::before { content:""; position:absolute; top:50%; left:0; right:0; height:1px; background:#475569; }
+.url-picker-container .eup-storage-divider span { position:relative; z-index:1; display:inline-block; padding:0 8px; background:#222b38; color:#cbd5e1; font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+.url-picker-container.eup-v12 .eup-storage-file-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+.url-picker-container.eup-v12 .eup-storage-file-btn { width:auto; max-width:none; min-width:90px; }
+
+/* Modern skin config dialog for V12-V14 */
+.eup-modern-dialog .window-content { background:#0f172a; color:#e2e8f0; }
+.eup-modern-dialog .dialog-content { background:transparent; color:inherit; }
+.eup-modern-dialog .dialog-buttons button,
+.eup-modern-dialog footer button { border-radius:8px; }
+.eup-skin-dialog { background:#161d29; color:#e2e8f0; border:1px solid #334155; border-radius:12px; padding:12px; font-size:13px; line-height:1.45; }
+.eup-skin-dialog .eup-skin-header { display:flex; align-items:center; gap:10px; background:linear-gradient(145deg,#21334c,#172130); border:1px solid #426386; border-radius:8px; padding:10px; margin-bottom:12px; }
+.eup-skin-dialog .skin-config-preview { width:48px; height:48px; border-radius:8px; object-fit:cover; border:1px solid #eab308; background:#0f172a; }
+.eup-skin-dialog .skin-config-kind { font-weight:700; font-size:13px; color:#f8fafc; }
+.eup-skin-dialog .eup-skin-sub { font-size:11px; color:#cbd5e1; opacity:.9; }
+.eup-skin-dialog fieldset { border:1px solid #334155; border-radius:8px; padding:10px; margin:0; background:#111827; }
+.eup-skin-dialog legend { font-size:12px; font-weight:700; padding:0 6px; }
+.eup-skin-dialog .eup-size-legend { color:#facc15; }
+.eup-skin-dialog .eup-aura-legend { color:#c084fc; }
+.eup-skin-dialog label { display:block; color:#e2e8f0; font-size:12px; margin-bottom:4px; }
+.eup-skin-dialog .eup-inline-check { display:flex; align-items:center; gap:8px; cursor:pointer; margin:4px 0 10px; }
+.eup-skin-dialog .eup-inline-check input { margin:0; }
+.eup-skin-dialog .eup-grid-two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.eup-skin-dialog input[type="number"],
+.eup-skin-dialog input[type="text"],
+.eup-skin-dialog input[type="color"] { width:100%; box-sizing:border-box; background:#0f172a; color:#f8fafc; border:1px solid #64748b; border-radius:6px; padding:6px 8px; }
+.eup-skin-dialog input[type="color"] { min-height:32px; padding:2px; }
+.eup-skin-dialog input[type="range"] { width:100%; margin:0; accent-color:#eab308; }
+.eup-skin-dialog small,
+.eup-skin-dialog .eup-size-preview { color:#cbd5e1; }
+.eup-skin-dialog .eup-size-preview { margin-top:6px; font-weight:700; color:#f8fafc; }
+
+/* Three mutually exclusive image sources. Native radios keep keyboard and screen reader support. */
+.url-picker-container .eup-source-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; border:0; margin:0; padding:0; min-width:0; }
+.url-picker-container .eup-source-modes legend { color:#cbd5e1; font-size:11px; font-weight:600; padding:0 0 6px; }
+.url-picker-container .eup-source-modes label { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; min-width:0; margin:0; padding:7px 4px; border:1px solid #64748b; border-radius:5px; background:#151821; color:#e2e8f0; cursor:pointer; font-size:11px; line-height:1.3; text-align:center; }
+.url-picker-container .eup-source-modes label:has(input:checked) { background:#245e85; border-color:#7dd3fc; color:#fff; }
+.url-picker-container .eup-source-choice { appearance:none; flex:0 0 14px; width:14px; height:14px; margin:0; padding:0; border:1px solid #94a3b8; background:#111827; border-radius:3px; display:grid; place-content:center; }
+.url-picker-container .eup-source-choice:checked { background:#eab308; border-color:#facc15; }
+.url-picker-container .eup-source-choice:checked::after { content:'✓'; color:#111827; font-weight:900; font-size:12px; line-height:1; }
+.url-picker-container .eup-source-choice:focus-visible { outline:2px solid #7dd3fc; outline-offset:2px; }
+.url-picker-container .eup-source-panel { display:flex; flex-direction:column; gap:7px; min-width:0; }
+.url-picker-container .eup-source-panel[hidden], .url-picker-container .eup-embedded-note[hidden] { display:none !important; }
+.url-picker-container input.eup-source-url { width:100%; min-width:0; height:32px; color:#f8fafc; border:1px solid #64748b; border-radius:5px; padding:5px 8px; background:#151821; box-sizing:border-box; font-size:12px; margin:0; }
+.url-picker-container input.eup-source-url::placeholder { color:#94a3b8; opacity:1; }
+.url-picker-container .eup-storage-file-btn:disabled { opacity:.55; cursor:not-allowed; }
+/* V12 and later: ensure the dialog's native footer remains readable in the dark panel. */
+.eup-modern-dialog .window-content, .eup-modern-dialog .dialog-content, .eup-modern-dialog .form-footer, .eup-modern-dialog .dialog-buttons { color:#e2e8f0; }
+.eup-modern-dialog button[data-action="save"], .eup-modern-dialog button.eup-dialog-save { background:#185e43 !important; color:#fff !important; border:1px solid #4ade80 !important; }
+.eup-modern-dialog button[data-action="cancel"], .eup-modern-dialog button.eup-dialog-cancel { background:#263449 !important; color:#f8fafc !important; border:1px solid #64748b !important; }
+.eup-modern-dialog :is(.dialog-buttons, .form-footer, footer) button { color:#f8fafc !important; font-weight:600; min-height:34px; padding:5px 8px; line-height:1.3; white-space:normal; }
+.eup-modern-dialog button[data-action="save"]:hover { background:#168447 !important; }
+.eup-modern-dialog button[data-action="cancel"]:hover { background:#374b63 !important; }
+.eup-modern-dialog :is(.dialog-buttons, .form-footer, footer) button:focus-visible { outline:2px solid #7dd3fc; outline-offset:2px; }
+
+
+/* Keep both skin-dialog actions inside the window in V12–V14. */
+.eup-modern-dialog :is(.window-content, .dialog-content, .skin-config-form) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.eup-modern-dialog :is(.eup-skin-actions, .dialog-buttons, .form-footer, footer):has(> button[data-action="save"]):has(> button[data-action="cancel"]) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  align-items: stretch;
+}
+.eup-modern-dialog :is(button[data-action="save"], button[data-action="cancel"]) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  flex: 1 1 0 !important;
+  min-height: 40px;
+  height: auto !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  justify-content: center;
+  text-align: center;
+}
+.eup-modern-dialog .eup-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Source selectors: keep native radio semantics, but draw our own centered check.
+   Foundry V12–V14 themes use different radio pseudo-elements. */
+.url-picker-container .eup-source-modes label { position:relative; align-items:center; }
+.url-picker-container .eup-source-modes input.eup-source-choice {
+  position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+  opacity:0 !important; margin:0 !important; padding:0 !important; cursor:pointer; z-index:1;
+}
+.url-picker-container .eup-source-modes input.eup-source-choice::before,
+.url-picker-container .eup-source-modes input.eup-source-choice::after { content:none !important; }
+.url-picker-container .eup-source-check {
+  flex:0 0 16px; width:16px; height:16px; box-sizing:border-box;
+  position:relative; display:inline-block; border:1px solid #94a3b8; border-radius:3px;
+  background:#111827; pointer-events:none;
+}
+.url-picker-container .eup-source-choice:checked + .eup-source-check { background:#eab308; border-color:#facc15; }
+.url-picker-container .eup-source-choice:checked + .eup-source-check::after {
+  content:""; position:absolute; left:50%; top:46%; width:5px; height:9px;
+  border:solid #111827; border-width:0 2px 2px 0;
+  box-sizing:border-box; transform:translate(-50%,-50%) rotate(45deg);
+}
+.url-picker-container .eup-source-choice:focus-visible + .eup-source-check { outline:2px solid #7dd3fc; outline-offset:2px; }
+.url-picker-container .eup-source-choice:disabled + .eup-source-check { opacity:.55; }
+
+/* Explicit destination fallback; never shown for resolved pickers or URL entry. */
