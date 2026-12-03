@@ -1,14 +1,15 @@
 {
   "id": "easy-url-picker",
   "title": "Easy URL Image Picker",
-  "description": "Assign images from URLs, apply dynamic circular borders without uploading image files, and manage multiple token skins, sizes and auras.",
-  "version": "1.1.1",
+  "description": "Create and customize portraits and circular tokens from direct image URLs, copied images or local files. Choose from 13 border options and manage Multi-Side skins with smooth transitions, proportional sizing and individual auras. Copied and local images are stored in document flags without creating additional image files. English and Spanish localization included.",
+  "version": "1.2.0",
   "compatibility": {
-    "minimum": "12"
+    "minimum": "12",
+    "verified": "14"
   },
   "authors": [
     {
-      "name": "malen",
+      "name": "Tostada-Chan",
       "url": "https://github.com/malensaurio123"
     }
   ],
@@ -20,5 +21,17 @@
   ],
   "url": "https://github.com/malensaurio123/Easy-Url-Picker",
   "manifest": "https://github.com/malensaurio123/Easy-Url-Picker/releases/latest/download/module.json",
-  "download": "https://github.com/malensaurio123/Easy-Url-Picker/releases/download/v1.1.1/Easy-Url-Picker.zip"
+  "download": "https://github.com/malensaurio123/Easy-Url-Picker/releases/download/v1.2.0/Easy-Url-Picker-1.2.0.zip",
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    }
+  ]
 }
